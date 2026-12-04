@@ -7,9 +7,21 @@ interface MarkdownTextProps {
 const LINK_RE = /^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/;
 const EMAIL_RE = /^[\w.%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/i;
 
+const ALLOWED_CREDLY_BADGES = new Set([
+  "ecd791c9-6aec-4042-8c67-140508ea7db7",
+  "bd940911-0694-4619-9ae6-63fdc87232cb",
+  "1761bb4a-4673-4e49-9ece-f051a41de9a7",
+  "8e942bd9-aed2-460f-9cc3-ee14f805e820",
+  "f748edfd-36e4-4e2a-91d5-69d48d691132",
+  "f858c699-4c6a-4dbd-aca2-361af9451b24",
+  "791e33bd-d394-4ffa-958e-74529467b46a",
+]);
+const ORACLE_BADGE_ID =
+  "29FAAD9768B5960F665AC11C493E26AF764FE68E90CF209D7350221909125653";
+
 const isAllowedHref = (rawUrl: string): boolean => {
   try {
-    const { hostname, pathname } = new URL(rawUrl);
+    const { hostname, pathname, searchParams } = new URL(rawUrl);
     const host = hostname.toLowerCase();
     const path = pathname.toLowerCase();
     if (host === "hisiddharth.github.io" || host === "hisiddharth.medium.com") {
@@ -27,12 +39,28 @@ const isAllowedHref = (rawUrl: string): boolean => {
     if (host === "medium.com" && path.startsWith("/@hisiddharth")) {
       return true;
     }
+    if (host === "credly.com" || host === "www.credly.com") {
+      let cleanPath = path;
+      while (cleanPath.endsWith("/")) {
+        cleanPath = cleanPath.slice(0, -1);
+      }
+      return (
+        cleanPath.startsWith("/badges/") &&
+        ALLOWED_CREDLY_BADGES.has(cleanPath.slice("/badges/".length))
+      );
+    }
+    if (
+      host === "catalog-education.oracle.com" &&
+      path === "/ords/certview/sharebadge" &&
+      searchParams.get("id")?.toUpperCase() === ORACLE_BADGE_ID
+    ) {
+      return true;
+    }
     return false;
   } catch {
     return false;
   }
 };
-
 const renderInline = (line: string, keyPrefix: string): ReactNode[] => {
   const re =
     /(\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\[[^\]]+\]\(https?:\/\/[^)]+\)|https?:\/\/[^\s<>()]+|[\w.%+-]+@[a-z0-9.-]+\.[a-z]{2,})/gi;
