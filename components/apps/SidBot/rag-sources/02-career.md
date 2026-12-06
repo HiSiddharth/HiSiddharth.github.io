@@ -1,7 +1,7 @@
 ---
 title: Career, Background & Experience
 category: career
-aliases: career, experience, work, education, accenture, podpitara, mits, bhopal, bengaluru, certifications, certificates, claude, anthropic, oracle, google cloud, credly, badges, background, role, hire
+aliases: career, experience, work, education, accenture, podpitara, mits, bhopal, bengaluru, certifications, certificates, claude, anthropic, oracle, google cloud, partner specialist, gemini enterprise, credly, badges, background, role, hire
 action: open:resume
 ---
 
@@ -22,6 +22,7 @@ I’m Siddharth Rai, a software engineer based in Bengaluru (originally from Bho
 ## Certifications & Courses
 
 - **Anthropic:** [Claude Certified Architect - Professional](https://www.credly.com/badges/ecd791c9-6aec-4042-8c67-140508ea7db7)
+- **Google Partner Specialist:** [Certified Partner Specialist - Gemini Enterprise Agent Development](https://www.credly.com/go/Us9v6AWz); [Certified Partner Specialist - Gemini Enterprise Deployment](https://www.credly.com/go/rgbTwmrp)
 - **Google Cloud:** [Deploy Agents with ADK](https://www.credly.com/badges/bd940911-0694-4619-9ae6-63fdc87232cb); [Govern Agent Access with Gemini](https://www.credly.com/badges/1761bb4a-4673-4e49-9ece-f051a41de9a7); [Evaluate & Improve ADK Agents](https://www.credly.com/badges/8e942bd9-aed2-460f-9cc3-ee14f805e820); [Add Agents to Gemini](https://www.credly.com/badges/f748edfd-36e4-4e2a-91d5-69d48d691132); [Deploy Gemini with Workspace Data](https://www.credly.com/badges/f858c699-4c6a-4dbd-aca2-361af9451b24); [Accelerate Development with Antigravity](https://www.credly.com/badges/791e33bd-d394-4ffa-958e-74529467b46a)
 - **Data Science & AI:** [Oracle Certified Data Science Professional](https://catalog-education.oracle.com/ords/certview/sharebadge?id=29FAAD9768B5960F665AC11C493E26AF764FE68E90CF209D7350221909125653); _Fundamentals of Artificial Intelligence_ (SWAYAM – NPTEL); _Artificial Intelligence: Search Methods for Problem Solving_ (SWAYAM – NPTEL)
 

@@ -16,6 +16,7 @@ const ALLOWED_CREDLY_BADGES = new Set([
   "f858c699-4c6a-4dbd-aca2-361af9451b24",
   "791e33bd-d394-4ffa-958e-74529467b46a",
 ]);
+const ALLOWED_CREDLY_GO_IDS = new Set(["Us9v6AWz", "rgbTwmrp"]);
 const ORACLE_BADGE_ID =
   "29FAAD9768B5960F665AC11C493E26AF764FE68E90CF209D7350221909125653";
 
@@ -23,7 +24,8 @@ const isAllowedHref = (rawUrl: string): boolean => {
   try {
     const { hostname, pathname, searchParams } = new URL(rawUrl);
     const host = hostname.toLowerCase();
-    const path = pathname.toLowerCase();
+    const cleanPathname = pathname.replace(/\/+$/, "");
+    const path = cleanPathname.toLowerCase();
     if (host === "hisiddharth.github.io" || host === "hisiddharth.medium.com") {
       return true;
     }
@@ -40,14 +42,13 @@ const isAllowedHref = (rawUrl: string): boolean => {
       return true;
     }
     if (host === "credly.com" || host === "www.credly.com") {
-      let cleanPath = path;
-      while (cleanPath.endsWith("/")) {
-        cleanPath = cleanPath.slice(0, -1);
+      if (path.startsWith("/badges/")) {
+        return ALLOWED_CREDLY_BADGES.has(path.slice("/badges/".length));
       }
-      return (
-        cleanPath.startsWith("/badges/") &&
-        ALLOWED_CREDLY_BADGES.has(cleanPath.slice("/badges/".length))
-      );
+      if (path.startsWith("/go/")) {
+        return ALLOWED_CREDLY_GO_IDS.has(cleanPathname.slice("/go/".length));
+      }
+      return false;
     }
     if (
       host === "catalog-education.oracle.com" &&
